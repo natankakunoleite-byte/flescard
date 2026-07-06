@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards - Padaria de Congelados</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .descricao,
+    .info {
+      text-align: center;
+      color: #666;
+      margin: 10px 0 20px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    .card {
+      height: 280px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: 0.8s;
+    }
+
+    .card.flipped .inner {
+      transform: rotateY(180deg);
+    }
+
+    .front,
+    .back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .back {
+      background: #fff8e8;
+      transform: rotateY(180deg);
+    }
+
+    img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    p {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Flashcards - Padaria de Congelados</h1>
+
+  <p class="descricao">
+    Clique para virar a carta. Fecha em 10 segundos ou com clique duplo.
+  </p>
+
+  <div class="container">
+
+    <!-- CARTA 1 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800">
+          <p>Pães congelados precisam descongelar completamente antes de assar.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800">
+          <p>Falso. Muitos podem ir direto ao forno.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 2 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=800">
+          <p>Temperatura não influencia na qualidade do congelado.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1576866209830-589e1bfbaa4d?w=800">
+          <p>Falso. Oscilações prejudicam textura e sabor.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 3 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=800">
+          <p>Recongelar alimento descongelado é seguro.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800">
+          <p>Falso. Pode causar risco à saúde.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 4 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=800">
+          <p>Pão de queijo cresce igual em qualquer forno.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800">
+          <p>Falso. Temperatura altera crescimento.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 5 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=800">
+          <p>Produtos congelados podem ficar fora do freezer por muito tempo.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=800">
+          <p>Falso. Devem ficar o mínimo possível fora.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 6 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?w=800">
+          <p>Todo salgado congelado precisa ser frito.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800">
+          <p>Falso. Pode ir ao forno ou air fryer.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 7 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1576866209830-589e1bfbaa4d?w=800">
+          <p>A cadeia de frio preserva qualidade e segurança.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800">
+          <p>Verdadeiro. Mantém sabor e segurança alimentar.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 8 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800">
+          <p>Congelados não têm validade.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800">
+          <p>Falso. Todos têm prazo de validade.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 9 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800">
+          <p>Congelar aumenta a vida útil do alimento.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800">
+          <p>Verdadeiro. Conserva por mais tempo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 10 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800">
+          <p>Descongelar no sol é recomendado.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=800">
+          <p>Falso. Deve ser feito de forma controlada.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 11 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800">
+          <p>Air fryer não funciona com congelados.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?w=800">
+          <p>Falso. Funciona muito bem para vários produtos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTA 12 -->
+    <div class="card" onclick="flipCard(this)" ondblclick="unflipCard(this)">
+      <div class="inner">
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1605478371310-a9f1e96b4f9a?w=800">
+          <p>Congelados podem ser armazenados sem organização.</p>
+        </div>
+        <div class="back">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800">
+          <p>Falso. Organização garante qualidade e controle.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="info">💡 Clique para virar • Clique duplo para fechar</p>
+
+  <script>
+    function flipCard(c) {
+      if (c.classList.contains('flipped')) return;
+      c.classList.add('flipped');
+      c.timer = setTimeout(() => c.classList.remove('flipped'), 10000);
+    }
+
+    function unflipCard(c) {
+      clearTimeout(c.timer);
+      c.classList.remove('flipped');
+    }
+  </script>
+
+</body>
+</html>
