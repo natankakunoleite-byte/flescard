@@ -6,9 +6,9 @@ function flipCard(card){
 
     card.classList.add("flipped");
 
-    card.timer = setTimeout(() => {
+    card.timer = setTimeout(function(){
         card.classList.remove("flipped");
-    }, 10000);
+    },10000);
 }
 
 function unflipCard(card){
